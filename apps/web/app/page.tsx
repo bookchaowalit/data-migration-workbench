@@ -284,7 +284,7 @@ export default function WorkbenchPage() {
     : [];
 
   return (
-    <main className="shell">
+    <main id="main" className="shell">
       <header className="topbar">
         <div className="brand-lockup">
           <span className="eyebrow">TRACE / V1.0</span>
