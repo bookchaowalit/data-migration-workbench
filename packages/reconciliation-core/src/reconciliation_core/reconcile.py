@@ -144,11 +144,11 @@ def suggest_mapping(
             if candidate[0] > best[0]:
                 best = candidate
 
-        score, target, method = best
+        score, chosen, method = best
         suggestions.append(
             {
                 "source": source,
-                "target": target if score >= 0.35 else None,
+                "target": chosen if score >= 0.35 else None,
                 "confidence": round(score, 2),
                 "method": method if target and score >= 0.35 else "no safe suggestion",
                 "auto_selected": bool(target and score >= 0.78),
