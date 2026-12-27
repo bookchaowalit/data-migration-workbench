@@ -274,6 +274,16 @@ class UnicodeHeaderAndRateTests(unittest.TestCase):
         self.assertEqual(suggestion["target"], "ชื่อ")
         self.assertEqual(suggestion["method"], "exact normalized name")
 
+    def test_a_field_without_a_match_and_an_empty_target_list(self) -> None:
+        from reconciliation_core.reconcile import suggest_mapping
+
+        for targets in ([], ["qqqq"]):
+            with self.subTest(targets=targets):
+                [suggestion] = suggest_mapping(["email"], targets)
+                self.assertIsNone(suggestion["target"])
+                self.assertEqual(suggestion["method"], "no safe suggestion")
+                self.assertFalse(suggestion["auto_selected"])
+
     def test_match_rate_is_not_100_with_exceptions(self) -> None:
         from reconciliation_core.reconcile import _display_rate
 

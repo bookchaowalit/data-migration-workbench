@@ -150,8 +150,8 @@ def suggest_mapping(
                 "source": source,
                 "target": chosen if score >= 0.35 else None,
                 "confidence": round(score, 2),
-                "method": method if target and score >= 0.35 else "no safe suggestion",
-                "auto_selected": bool(target and score >= 0.78),
+                "method": method if chosen and score >= 0.35 else "no safe suggestion",
+                "auto_selected": bool(chosen and score >= 0.78),
             }
         )
     return suggestions
