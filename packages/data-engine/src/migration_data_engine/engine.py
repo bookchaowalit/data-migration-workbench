@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import Any
 
 try:
-    import duckdb  # type: ignore
+    import duckdb
 except ImportError:  # pragma: no cover - exercised in the dependency-free fallback
     duckdb = None  # type: ignore[assignment]
 
@@ -47,7 +47,7 @@ def _duckdb_profile(
     if not rows:
         return _python_profile(fields, rows, key_field, "duckdb")
 
-    connection = duckdb.connect(":memory:")  # type: ignore[union-attr]
+    connection = duckdb.connect(":memory:")
     try:
         placeholders = ", ".join(f"({', '.join('?' for _ in fields)})" for _ in rows)
         values = [str(row.get(field, "")) for row in rows for field in fields]

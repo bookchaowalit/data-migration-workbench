@@ -273,7 +273,7 @@ def _read_xlsx(payload: bytes) -> tuple[list[str], list[dict[str, str]]]:
 
 def _read_parquet(payload: bytes) -> tuple[list[str], list[dict[str, str]]]:
     try:
-        from pyarrow import parquet  # type: ignore
+        from pyarrow import parquet
     except ImportError as exc:
         raise ParquetUnavailable(
             "Parquet input requires PyArrow; install the repository data-lake runtime or use CSV/XLSX"

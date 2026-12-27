@@ -23,6 +23,7 @@ jobs:
       python-version: "3.11"
       # Installs from the committed uv.lock (dev, parquet and sentry extras).
       install-command: uv sync --frozen --all-extras
+      typecheck-command: mypy # scope and rules: [tool.mypy]
       test-command: |
         python -m pytest -q
         # Wheel contains every package and the sample data; the console script starts.
