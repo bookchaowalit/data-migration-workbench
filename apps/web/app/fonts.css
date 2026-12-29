@@ -1,0 +1,52 @@
+/* The site's own copy of its fonts (public/fonts, licences beside them).
+ * next/font/google asked Google for these files on every build and failed it when Google did not answer.
+ * The files, ranges and fallback sizes are the ones it produced.
+ * A file name holds the start of the file's sha256, because browsers keep /fonts for a year:
+ * a changed file needs a new name.
+ */
+
+/* Noto Sans Thai 100 900, thai */
+@font-face {
+  font-family: "Noto Sans Thai";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/fonts/noto-sans-thai-thai.0558c764.woff2") format("woff2");
+  unicode-range: u+02d7, u+0303, u+0331, u+0e01-0e5b, u+200c-200d, u+25cc;
+}
+
+/* Noto Sans Thai 100 900, latin-ext */
+@font-face {
+  font-family: "Noto Sans Thai";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/fonts/noto-sans-thai-latin-ext.fbba4ed1.woff2") format("woff2");
+  unicode-range: u+0100-02ba, u+02bd-02c5, u+02c7-02cc, u+02ce-02d7, u+02dd-02ff, u+0304, u+0308, u+0329, u+1d00-1dbf, u+1e00-1e9f, u+1ef2-1eff, u+2020, u+20a0-20ab, u+20ad-20c4, u+2113, u+2c60-2c7f, u+a720-a7ff;
+}
+
+/* Noto Sans Thai 100 900, latin */
+@font-face {
+  font-family: "Noto Sans Thai";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/fonts/noto-sans-thai-latin.65739977.woff2") format("woff2");
+  unicode-range: u+00??, u+0131, u+0152-0153, u+02bb-02bc, u+02c6, u+02da, u+02dc, u+0304, u+0308, u+0329, u+2000-206f, u+20ac, u+2122, u+2191, u+2193, u+2212, u+2215, u+feff, u+fffd;
+}
+
+@font-face {
+  font-family: "Noto Sans Thai Fallback";
+  src: local("Arial");
+  ascent-override: 99.79%;
+  descent-override: 42.32%;
+  line-gap-override: 0.00%;
+  size-adjust: 106.33%;
+}
+
+.ff-thai {
+  --font-thai: "Noto Sans Thai", "Noto Sans Thai Fallback";
+}

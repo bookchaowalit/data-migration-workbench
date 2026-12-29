@@ -6,7 +6,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:report": "node --experimental-strip-types --test tests/report.test.mjs"
+    "test:report": "node --experimental-strip-types --test tests/report.test.mjs tests/fonts.test.mjs"
   },
   "dependencies": {
     "next": "^15.5.29",
