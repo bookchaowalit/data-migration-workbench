@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Thai } from "next/font/google";
+import { thai, preloadFonts } from "./fonts";
 import "../styles.css";
-
-const thai = Noto_Sans_Thai({ subsets: ["thai", "latin"], variable: "--font-thai", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Migration Validation Workbench",
@@ -10,6 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  preloadFonts(thai);
   return (
     <html lang="th" className={thai.variable}>
       <body><a className="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>{children}</body>
