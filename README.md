@@ -61,7 +61,7 @@ deploy                    future runtime/deployment controls
 
 ## เริ่มใช้งาน
 
-ต้องใช้ Python 3.10+ และ Node.js 20+; CSV/XLSX ใช้ standard library ได้ ส่วน Parquet ต้องมี PyArrow
+ต้องใช้ Python 3.11+ และ Node.js 20+; CSV/XLSX ใช้ standard library ได้ ส่วน Parquet ต้องมี PyArrow
 
 ติดตั้ง optional Parquet runtime เมื่อจำเป็น:
 

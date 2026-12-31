@@ -159,7 +159,7 @@ def _rows_from_matrix(
         normalized = ["" if value is None else str(value).strip() for value in padded]
         if not any(normalized):
             continue
-        rows.append(dict(zip(fields, normalized)))
+        rows.append(dict(zip(fields, normalized, strict=True)))
     return fields, rows
 
 
