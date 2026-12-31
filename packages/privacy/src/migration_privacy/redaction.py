@@ -49,6 +49,18 @@ def redact_result(
             if isinstance(row, dict):
                 all_fields.update(row)
     selected_fields = explicit_fields or default_redact_fields(all_fields)
+    # A mapped column holds the same data as its counterpart, whatever it is called.
+    pairs = (redacted.get("applied_mapping") or {}).items()
+    while True:
+        linked = {
+            other
+            for pair in pairs
+            if selected_fields.intersection(pair)
+            for other in pair
+        }
+        if linked <= selected_fields:
+            break
+        selected_fields = selected_fields | linked
 
     for item in redacted.get("evidence", []):
         for side in ("legacy", "target"):

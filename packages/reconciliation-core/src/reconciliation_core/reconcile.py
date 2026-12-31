@@ -97,7 +97,7 @@ def read_csv_text(text: str) -> tuple[list[str], list[dict[str, str]]]:
         rows.append(
             {
                 header: _string(row.get(raw_header))
-                for header, raw_header in zip(headers, raw_headers)
+                for header, raw_header in zip(headers, raw_headers, strict=True)
             }
         )
     return headers, rows
